@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Ferramenta de apoio (fora da função): publica eventos COM O MESMO MassTransit dos publicadores reais. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MassTransit.RabbitMQ" />
+    <PackageReference Include="RabbitMQ.Client" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\Fcg.Notifications.Function\Contracts\Events\*.cs" Link="Contracts\%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

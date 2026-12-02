@@ -1,0 +1,14 @@
+bin/
+obj/
+*.user
+.vs/
+.idea/
+TestResults/
+local.settings.json
+# Terraform: estado contém SEGREDOS em texto puro (senha do RabbitMQ). Nunca versionar.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log

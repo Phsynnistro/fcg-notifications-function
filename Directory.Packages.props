@@ -1,0 +1,32 @@
+<Project>
+  <!-- Central Package Management: versões só aqui, fixadas (builds reprodutíveis). -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup Label="Azure Functions (modelo isolated worker)">
+    <PackageVersion Include="Microsoft.Azure.Functions.Worker" Version="2.52.0" />
+    <PackageVersion Include="Microsoft.Azure.Functions.Worker.Sdk" Version="2.1.0" />
+    <!--
+      RabbitMQ fixado em 1.1.0 DE PROPÓSITO. Testado em 02/12/2026 com o host 4.1055 (imagem 4-dotnet-isolated10.0):
+      as versões 2.0.4 e 2.1.0 carregam a extensão mas o host falha ao indexar o gatilho
+      ("Can't bind parameter 'body' to type 'System.Byte[]'" / 'System.String') e a função fica desabilitada.
+      Reavaliar a cada atualização da imagem base: ver docs/adr/0015 e o teste de fumaça do README.
+    -->
+    <PackageVersion Include="Microsoft.Azure.Functions.Worker.Extensions.RabbitMQ" Version="1.1.0" />
+  </ItemGroup>
+  <ItemGroup Label="Observabilidade (OpenTelemetry)">
+    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
+    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.21.0" />
+  </ItemGroup>
+  <ItemGroup Label="Ferramentas (tools/EventPublisher: publica eventos como os serviços da Fase 2)">
+    <PackageVersion Include="MassTransit.RabbitMQ" Version="8.5.10" />
+    <PackageVersion Include="RabbitMQ.Client" Version="7.2.1" />
+  </ItemGroup>
+  <ItemGroup Label="Testes">
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <PackageVersion Include="coverlet.collector" Version="6.0.4" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+</Project>

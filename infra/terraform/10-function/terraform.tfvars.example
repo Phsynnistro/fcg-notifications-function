@@ -1,0 +1,4 @@
+# Copie para terraform.tfvars (ignorado pelo git) ou use TF_VAR_rabbitmq_password.
+rabbitmq_password = "fcg_dev_pwd" # valor de desenvolvimento do fcg-orchestration/k8s/11-rabbitmq-secret.yaml
+# kube_context    = "kind-fcg"
+# image           = "fcg/notifications-function:1.0.0"

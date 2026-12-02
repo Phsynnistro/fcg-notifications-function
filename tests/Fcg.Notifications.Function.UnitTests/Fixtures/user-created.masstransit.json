@@ -1,0 +1,35 @@
+{
+  "messageId": "4b000000-51f7-9c1f-b347-08df50810d0f",
+  "requestId": null,
+  "correlationId": null,
+  "conversationId": "4b000000-51f7-9c1f-3712-08df50810d12",
+  "initiatorId": null,
+  "sourceAddress": "rabbitmq://localhost/vm_capture_bus_jcyyyynt66qb9rapbdxibyec8a?temporary=true",
+  "destinationAddress": "rabbitmq://localhost/fcg.user-created",
+  "responseAddress": null,
+  "faultAddress": null,
+  "messageType": [
+    "urn:message:Fcg.Contracts.Events:UserCreatedEvent"
+  ],
+  "message": {
+    "userId": "11111111-1111-1111-1111-111111111111",
+    "name": "Ana Souza",
+    "email": "ana@exemplo.com",
+    "createdAt": "2026-12-02T14:00:00Z"
+  },
+  "expirationTime": null,
+  "sentTime": "2026-12-02T14:32:11.0035783Z",
+  "headers": {
+    "MT-Activity-Id": "00-187d8e5936c48c31d49b27f66a9ce18e-4fa23bf624900713-01"
+  },
+  "host": {
+    "machineName": "vm",
+    "processName": "capture",
+    "processId": 75,
+    "assembly": "capture",
+    "assemblyVersion": "1.0.0.0",
+    "frameworkVersion": "10.0.15",
+    "massTransitVersion": "8.5.10.0",
+    "operatingSystemVersion": "Unix 6.18.44.1098"
+  }
+}

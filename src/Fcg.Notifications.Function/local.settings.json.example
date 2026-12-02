@@ -1,0 +1,11 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "AzureWebJobsStorage": "",
+    "RabbitMqConnection": "amqp://fcg:fcg@localhost:5672/",
+    "UserCreatedQueueName": "notifications-fn.user-created",
+    "PaymentProcessedQueueName": "notifications-fn.payment-processed",
+    "Email__From": "no-reply@fiapcloudgames.com"
+  }
+}
