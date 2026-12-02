@@ -142,6 +142,7 @@ tools/EventPublisher/               publica eventos como UsersAPI/PaymentsAPI (d
 infra/terraform/00-keda/            KEDA via Helm (uma vez por cluster)
 infra/terraform/10-function/        filas, DLQs, bindings, Secret, ConfigMap, Deployment, ScaledObject
 scripts/deploy-kind.sh              build → kind load → terraform (00 e 10)
+scripts/rabbitmq-topology.sh        mesmas filas/DLQs/bindings via API HTTP (usado pelo docker compose do orquestrador)
 docs/adr/0015-...md                 a decisão e seus trade-offs
 Dockerfile                          SDK 10 → imagem oficial do Functions; usuário não-root, porta 8080
 ```
