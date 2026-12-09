@@ -237,7 +237,7 @@ Para atualizar as fixtures com o formato atual do MassTransit:
 
 | Variável | Exemplo | Origem no K8s | Descrição |
 |---|---|---|---|
-| `RabbitMqConnection` | `amqp://fcg:••••@rabbitmq:5672/` | **Secret** | URI usada pelo gatilho e pelo scaler do KEDA |
+| `RabbitMqConnection` | `amqp://fcg:••••@rabbitmq.fcg.svc.cluster.local:5672/` | **Secret** | URI usada pelo gatilho e pelo scaler do KEDA |
 | `UserCreatedQueueName` | `notifications-fn.user-created` | ConfigMap | Fila do gatilho `UserCreated` |
 | `PaymentProcessedQueueName` | `notifications-fn.payment-processed` | ConfigMap | Fila do gatilho `PaymentProcessed` |
 | `Email__From` | `no-reply@fiapcloudgames.com` | ConfigMap | Remetente |
