@@ -31,9 +31,12 @@ variable "rabbitmq_management_endpoint" {
 }
 
 variable "rabbitmq_host" {
-  description = "Host AMQP visto de DENTRO do cluster (nome do Service)."
+  # FQDN obrigatório: a mesma URI é usada pelo scaler do KEDA, que roda no namespace "keda". Com o nome curto
+  # ("rabbitmq") o DNS do operador não acha o Service do namespace "fcg" e o ScaledObject fica Ready=False
+  # ("lookup rabbitmq ... server misbehaving") — a função nunca sairia de 0 réplicas.
+  description = "Host AMQP visto de DENTRO do cluster (FQDN do Service, resolvível de qualquer namespace)."
   type        = string
-  default     = "rabbitmq"
+  default     = "rabbitmq.fcg.svc.cluster.local"
 }
 
 variable "rabbitmq_port" {
